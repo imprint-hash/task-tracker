@@ -119,7 +119,9 @@ export default function App() {
               <td className={t.priority === "high" ? "priority-high" : t.priority === "medium" ? "priority-medium" : "priority-low"}>{t.priority}</td>
               <td>{t.due_date}</td>
               <td>
-                <button onClick={() => { setEditingId(t.id); setEditTitle(t.title); }}>Edit</button>
+                <button onClick={() => { setEditingId(t.id); setEditTitle(t.title); }} className="edit-btn">
+                  Edit
+                </button>
                 <button onClick={() => deleteTask(t.id)} className="delete-btn">
                   Delete
                 </button>

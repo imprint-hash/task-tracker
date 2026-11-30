@@ -8,8 +8,9 @@
   --border: #E5E7EB;
 }
 .app {
-  width: 900px;
-  margin: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+    padding: 32px;
   font-family: "Inter", sans-serif;
 }
 h1 { color:  var(--purple);}
@@ -44,11 +45,15 @@ button {
 
 /* Table: replaces border="1" and cellPadding="4" */
 .task-table {
-  width: 900px;
+  width: 100%;
   border-collapse: collapse;
   border: 1px outset gray;
+  
 }
 
+form,p{
+    margin-bottom: 24px;
+  }
 .task-table th,
 .task-table td {
   border: 1px inset gray;
