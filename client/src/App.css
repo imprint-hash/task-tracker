@@ -81,3 +81,7 @@ form,p{
 .priority-low {
   color: green;
 }
+
+.edit-btn {
+  margin-right: 8px;
+}
