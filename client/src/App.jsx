@@ -120,7 +120,9 @@ export default function App() {
               <td>{t.due_date}</td>
               <td>
                 <button onClick={() => { setEditingId(t.id); setEditTitle(t.title); }}>Edit</button>
-                <button onClick={() => deleteTask(t.id)}>Delete</button>
+                <button onClick={() => deleteTask(t.id)} className="delete-btn">
+                  Delete
+                </button>
               </td>
             </tr>
           ))}

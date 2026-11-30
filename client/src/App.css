@@ -19,11 +19,23 @@ h1 { color:  var(--purple);}
 button, input, select {
   font-family: inherit;
 }
+
+button {
+  background-color: var(--purple);
+    color: white;
+    border: none;
+    padding: 4px 16px;
+    border-radius: 8px;
+     cursor: pointer;
+}
+
 /* Filter buttons */
 .filter-btn {
   font-weight: normal;
 }
-
+.delete-btn {
+  background-color: var(--red);
+}
 .filter-btn.active {
   font-weight: bold;
 }
