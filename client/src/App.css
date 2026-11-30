@@ -38,6 +38,8 @@ button {
 }
 .filter-btn.active {
   font-weight: bold;
+  background-color: var(--gold);
+  color: var(--text);
 }
 
 /* Table: replaces border="1" and cellPadding="4" */
