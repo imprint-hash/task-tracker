@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import "./App.css";
 
 export default function App() {
   const [tasks, setTasks] = useState([]);
@@ -68,11 +69,11 @@ export default function App() {
   const remaining = tasks.filter((t) => !t.done).length;
 
   return (
-    <div style={{ width: 900, margin: 20, fontFamily: "Times New Roman" }}>
+    <div className="app">
       <h1>Task Tracker</h1>
 
       <form onSubmit={addTask}>
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Task" style={{ width: 300 }} />
+        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Task" className="title-input" />
         <select value={priority} onChange={(e) => setPriority(e.target.value)}>
           <option value="low">low</option>
           <option value="medium">medium</option>
@@ -84,13 +85,13 @@ export default function App() {
 
       <p>
         Show:{" "}
-        <button onClick={() => setFilter("all")} style={{ fontWeight: filter === "all" ? "bold" : "normal" }}>All</button>
-        <button onClick={() => setFilter("active")} style={{ fontWeight: filter === "active" ? "bold" : "normal" }}>Active</button>
-        <button onClick={() => setFilter("done")} style={{ fontWeight: filter === "done" ? "bold" : "normal" }}>Done</button>
+        <button onClick={() => setFilter("all")} className={filter === "all" ? "filter-btn active" : "filter-btn"}>All</button>
+        <button onClick={() => setFilter("active")} className={filter === "active" ? "filter-btn active" : "filter-btn"}>Active</button>
+        <button onClick={() => setFilter("done")} className={filter === "done" ? "filter-btn active" : "filter-btn"}>Done</button>
         {" "}{remaining} left
       </p>
 
-      <table border="1" cellPadding="4" style={{ width: 900, borderCollapse: "collapse" }}>
+      <table className="task-table">
         <thead>
           <tr>
             <th>Done</th>
@@ -104,7 +105,7 @@ export default function App() {
           {shown.map((t) => (
             <tr key={t.id}>
               <td><input type="checkbox" checked={!!t.done} onChange={() => toggleDone(t)} /></td>
-              <td style={{ textDecoration: t.done ? "line-through" : "none" }}>
+              <td className={t.done ? "done" : undefined}>
                 {editingId === t.id ? (
                   <span>
                     <input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} />
@@ -115,7 +116,7 @@ export default function App() {
                   t.title
                 )}
               </td>
-              <td style={{ color: t.priority === "high" ? "red" : t.priority === "medium" ? "orange" : "green" }}>{t.priority}</td>
+              <td className={t.priority === "high" ? "priority-high" : t.priority === "medium" ? "priority-medium" : "priority-low"}>{t.priority}</td>
               <td>{t.due_date}</td>
               <td>
                 <button onClick={() => { setEditingId(t.id); setEditTitle(t.title); }}>Edit</button>

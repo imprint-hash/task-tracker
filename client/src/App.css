@@ -1,0 +1,49 @@
+.app {
+  width: 900px;
+  margin: 20px;
+  font-family: "Times New Roman";
+}
+
+.title-input {
+  width: 300px;
+}
+
+/* Filter buttons */
+.filter-btn {
+  font-weight: normal;
+}
+
+.filter-btn.active {
+  font-weight: bold;
+}
+
+/* Table: replaces border="1" and cellPadding="4" */
+.task-table {
+  width: 900px;
+  border-collapse: collapse;
+  border: 1px outset gray;
+}
+
+.task-table th,
+.task-table td {
+  border: 1px inset gray;
+  padding: 4px;
+}
+
+/* Done tasks */
+.task-table td.done {
+  text-decoration: line-through;
+}
+
+/* Priority colours */
+.priority-high {
+  color: red;
+}
+
+.priority-medium {
+  color: orange;
+}
+
+.priority-low {
+  color: green;
+}
